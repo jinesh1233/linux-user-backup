@@ -1,0 +1,9 @@
+# Backups and logs are runtime output — never commit them.
+backups/
+*.tar.gz
+*.tar.gz.sha256
+*.log
+logs/
+
+# Local config overrides may contain real paths/hostnames.
+config/*.local.conf
