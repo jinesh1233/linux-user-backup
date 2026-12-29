@@ -1,0 +1,36 @@
+# backup.cron — example cron schedules for scripts/backup.sh
+#
+# CUSTOMISE: replace /opt/linux-user-backup with the real path where you
+# cloned this project, and make sure config/backup.conf points at real
+# directories. Test the exact command by hand before scheduling it.
+#
+# HOW TO INSTALL (pick one):
+#
+#   Option A — current user's crontab (backups of dirs you can read):
+#       crontab -e
+#     then paste ONE of the schedule lines below (without the leading #).
+#
+#   Option B — system-wide (backups needing root, e.g. /etc):
+#       sudo cp cron/backup.cron /etc/cron.d/linux-user-backup
+#       sudo chmod 644 /etc/cron.d/linux-user-backup
+#     NOTE: files in /etc/cron.d need a USER column (shown below as root).
+#     In a personal crontab, remove that "root" column.
+#
+# Cron field order:  minute hour day-of-month month day-of-week
+# Output is appended to the log so failures are not silently lost;
+# backup.sh also writes its own timestamped log (see config/backup.conf).
+#
+# --- Schedule examples (uncomment ONE) -----------------------------------
+#
+# Daily at 02:00 (quiet hours; the usual choice):
+# 0 2 * * * root /opt/linux-user-backup/scripts/backup.sh --config /opt/linux-user-backup/config/backup.conf >> /var/log/myapp-backup-cron.log 2>&1
+#
+# Every 6 hours (for fast-changing data; watch disk usage + retention):
+# 0 */6 * * * root /opt/linux-user-backup/scripts/backup.sh --config /opt/linux-user-backup/config/backup.conf >> /var/log/myapp-backup-cron.log 2>&1
+#
+# Weekly, Sunday 03:30:
+# 30 3 * * 0 root /opt/linux-user-backup/scripts/backup.sh --config /opt/linux-user-backup/config/backup.conf >> /var/log/myapp-backup-cron.log 2>&1
+#
+# Optional: verify the newest backup every morning at 08:00, so a corrupt
+# backup is noticed the same day (adjust the path/pattern to your config):
+# 0 8 * * * root /opt/linux-user-backup/scripts/verify-backup.sh "$(ls -t /var/backups/myapp/backup-*.tar.gz | head -n1)" >> /var/log/myapp-backup-cron.log 2>&1
